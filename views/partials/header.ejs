@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Manager Lab</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="nav-brand">Course Manager</div>
+      <div class="nav-links">
+        <% if (user) { %>
+          <a href="/courses">Courses</a>
+          <span class="nav-user">Welcome, <%= user.name %>!</span>
+          <form action="/logout" method="POST" style="display:inline;">
+            <button type="submit" class="btn-logout">Logout</button>
+          </form>
+        <% } else { %>
+          <a href="/login">Login</a>
+          <a href="/register">Register</a>
+        <% } %>
+      </div>
+    </nav>
+  </header>
+  <main class="container">

@@ -1,0 +1,39 @@
+<%- include('../partials/header') %>
+
+<div class="auth-container">
+  <h2>Edit Course</h2>
+  <form action="/courses/<%= course._id %>/update" method="POST" class="auth-form">
+    <div class="form-group">
+      <label>Course Name (Cannot be edited)</label>
+      <input type="text" name="courseName" value="<%= course.courseName %>" readonly class="read-only-field">
+    </div>
+    <div class="form-group">
+      <label>Price</label>
+      <input type="number" name="price" step="0.01" value="<%= course.price %>" required>
+    </div>
+    <div class="form-group">
+      <label>Image URL</label>
+      <input type="text" name="image" value="<%= course.image %>" required>
+    </div>
+    <div class="form-group">
+      <label>Duration</label>
+      <input type="text" name="duration" value="<%= course.duration %>" required>
+    </div>
+    <div class="form-group">
+      <label>Start Date</label>
+      <% 
+        // Formatting the date for the input field (YYYY-MM-DD)
+        const date = new Date(course.courseStartDate);
+        const yyyy = date.getFullYear();
+        const mm = String(date.getMonth() + 1).padStart(2, '0');
+        const dd = String(date.getDate()).padStart(2, '0');
+        const formattedDate = `${yyyy}-${mm}-${dd}`;
+      %>
+      <input type="date" name="courseStartDate" value="<%= formattedDate %>" required>
+    </div>
+    <button type="submit" class="btn">Update Course</button>
+    <a href="/courses/<%= course._id %>" style="display:inline-block; margin-left: 1rem; color: #7f8c8d;">Cancel</a>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>

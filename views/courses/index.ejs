@@ -1,0 +1,32 @@
+<%- include('../partials/header') %>
+
+<div class="top-actions">
+  <h2>All Courses</h2>
+  <a href="/course/new" class="btn">Add New Course</a>
+</div>
+
+<% if (courses && courses.length > 0) { %>
+  <div class="course-grid">
+    <% courses.forEach(course => { %>
+      <div class="course-card">
+        <img src="<%= course.image %>" alt="<%= course.courseName %>" class="course-image">
+        <div class="course-info">
+          <h3 class="course-title"><%= course.courseName %></h3>
+          <div class="course-meta">
+            <p>Duration: <%= course.duration %></p>
+            <p>Starts: <%= new Date(course.courseStartDate).toLocaleDateString() %></p>
+          </div>
+          <p class="price">$<%= course.price %></p>
+          <div class="actions">
+            <a href="/courses/<%= course._id %>" class="btn">View Details</a>
+            <a href="/courses/<%= course._id %>/edit" class="btn btn-secondary">Edit</a>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+<% } else { %>
+  <p>No courses available at the moment. Please check back later.</p>
+<% } %>
+
+<%- include('../partials/footer') %>
